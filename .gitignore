@@ -1,0 +1,35 @@
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+
+# Frontend
+node_modules/
+dist/
+
+# IDE
+.vscode/
+
+# Dataset
+backend/dataset/raw/*
+backend/dataset/processed/*
+!backend/dataset/raw/.gitkeep
+!backend/dataset/processed/.gitkeep
+
+# Models
+*.pkl
+*.joblib
+
+# OS
+.DS_Store
+Thumbs.db
