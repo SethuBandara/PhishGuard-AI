@@ -1,8 +1,9 @@
-
 from fastapi import APIRouter, HTTPException
 
 from app.schemas.scan import ScanRequest, ScanResponse
 from app.services.url_service import analyze_url
+from app.multilingual.messages import get_message
+
 
 router = APIRouter(
     prefix="/api/v1",
@@ -23,7 +24,10 @@ def scan_url(request: ScanRequest):
 
     return {
         "success": True,
-        "message": "URL analysis completed successfully.",
+        "message": get_message(
+            request.language,
+            "scan_success",
+        ),
         "normalized_url": result["normalized_url"],
         "features": result["features"]
     }

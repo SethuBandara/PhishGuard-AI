@@ -1,21 +1,26 @@
 
-from typing import Any, Dict
+from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.core.config import settings
 
 
 class ScanRequest(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+
     url: str = Field(
         ...,
         min_length=1,
-        max_length=2048,
-        description="URL submitted for phishing analysis"
+        max_length=settings.max_url_length,
+        description="URL submitted for phishing analysis",
     )
 
-    language: str = Field(
+    language: Literal["en", "si", "ta"] = Field(
         default="en",
-        pattern="^(en|si|ta)$",
-        description="Preferred response language"
+        description="Preferred response language",
     )
 
 
@@ -23,4 +28,4 @@ class ScanResponse(BaseModel):
     success: bool
     message: str
     normalized_url: str | None = None
-    features: Dict[str, Any] | None = None
+    features: dict[str, Any] | None = None
