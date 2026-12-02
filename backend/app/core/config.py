@@ -24,6 +24,7 @@ class Settings(BaseSettings):
 
     log_level: str = "INFO"
     max_url_length: int = Field(default=2048, gt=0)
+    database_path: str = str(BACKEND_ROOT / "phishguard.db")
 
     model_config = SettingsConfigDict(
         env_file=BACKEND_ROOT / ".env",

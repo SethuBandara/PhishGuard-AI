@@ -40,6 +40,11 @@ dataset/raw/*
 dataset/processed/*
 !dataset/processed/.gitkeep
 
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
 # Model artifacts
 models/*
 !models/.gitkeep
